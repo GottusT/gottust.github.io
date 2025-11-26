@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tina Gottus | Leadership, Workforce Development & Community Impact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio of Tina Gottus – senior leader, workforce development strategist, and community builder helping organizations grow through creativity, strategy, and a deep commitment to people."
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: "#f7f3ec",
+              charcoal: "#1e1e22",
+              slateText: "#5a5a66",
+              gold: "#cfae62",
+              plum: "#4b4453",
+            },
+            fontFamily: {
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "Segoe UI",
+                "sans-serif",
+              ],
+              serif: ["Georgia", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Inter font -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+
+    <style>
+      /* Global tweaks */
+      body {
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Ambient gradient mesh */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -12% -6% auto;
+        height: 70vh;
+        background:
+          radial-gradient(circle at 25% 20%, rgba(207, 174, 98, 0.14), transparent 30%),
+          radial-gradient(circle at 70% 10%, rgba(75, 68, 83, 0.14), transparent 32%),
+          radial-gradient(circle at 50% 55%, rgba(247, 243, 236, 0.8), transparent 45%);
+        filter: blur(28px);
+        opacity: 0.9;
+        pointer-events: none;
+        z-index: -2;
+        animation: mesh-drift 14s ease-in-out infinite alternate;
+      }
+
+      /* Fade-up animation */
+      [data-animate] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          transform 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      [data-animate].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      [data-delay="1"] {
+        transition-delay: 120ms;
+      }
+
+      [data-delay="2"] {
+        transition-delay: 220ms;
+      }
+
+      [data-delay="3"] {
+        transition-delay: 320ms;
+      }
+
+      /* Soft radial glow behind hero */
+      .hero-glow {
+        position: absolute;
+        inset: auto;
+        width: 540px;
+        height: 540px;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle at center,
+          rgba(207, 174, 98, 0.32),
+          rgba(247, 243, 236, 0)
+        );
+        filter: blur(4px);
+        pointer-events: none;
+        z-index: -1;
+        transform: translate(-50%, var(--hero-shift, 0px)) !important;
+        transition: transform 200ms ease-out;
+      }
+
+      /* Card hover elevation */
+      .elevated-card {
+        transition:
+          transform 220ms ease-out,
+          box-shadow 220ms ease-out,
+          border-color 220ms ease-out,
+          background-color 220ms ease-out;
+      }
+
+      .elevated-card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 18px 40px rgba(15, 23, 42, 0.08),
+          0 2px 6px rgba(15, 23, 42, 0.02);
+        border-color: rgba(207, 174, 98, 0.6);
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Subtle section divider line */
+      .section-divider {
+        border-top: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      /* Pull quote styling */
+      .pull-quote {
+        position: relative;
+      }
+
+
+      /* Ensures each section fills most of the viewport (minus sticky header) */
+      .full-viewport {
+        min-height: calc(100vh - 72px);
+        scroll-margin-top: 88px;
+      }
+
+      .pull-quote::before {
+        content: "“";
+        position: absolute;
+        left: -0.4em;
+        top: -0.3em;
+        font-size: 3.5rem;
+        line-height: 1;
+        color: rgba(207, 174, 98, 0.35);
+        font-family: Georgia, serif;
+      }
+
+      @media (min-width: 768px) {
+        .pull-quote::before {
+          font-size: 4.25rem;
+        }
+
+        .full-viewport {
+          min-height: calc(100vh - 96px);
+          scroll-margin-top: 96px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .full-viewport {
+          min-height: calc(100vh - 120px);
+          scroll-margin-top: 76px;
+        }
+
+        .scroll-prompt {
+          bottom: 12px;
+          gap: 4px;
+        }
+
+        .scroll-bar {
+          height: 28px;
+        }
+
+        .scroll-label {
+          font-size: 0.58rem;
+          letter-spacing: 0.16em;
+        }
+      }
+
+      /* CTA shine */
+      .button-shine {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .button-shine::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.7) 40%, transparent 70%);
+        transform: translateX(-120%);
+        transition: transform 600ms ease-out;
+      }
+
+      .button-shine:hover::after,
+      .button-shine:focus-visible::after {
+        transform: translateX(120%);
+      }
+
+      /* Coin flip logo */
+      .coin {
+        position: relative;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        transform-style: preserve-3d;
+        transition: transform 420ms ease;
+        box-shadow:
+          0 10px 20px rgba(30, 30, 34, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+      }
+
+      .coin.is-flipping {
+        transform: rotateY(180deg);
+      }
+
+      .coin__face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: inherit;
+        backface-visibility: hidden;
+        pointer-events: none;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), transparent 52%),
+          linear-gradient(135deg, #d9be78, #cfae62 55%, #b8924d);
+        color: #1e1e22;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .coin__face--back {
+        transform: rotateY(180deg);
+        color: #4b4453;
+      }
+
+      /* Hero highlights */
+      .hero-term {
+        color: #cfae62;
+        font-weight: 700;
+      }
+
+      .hero-term--plum {
+        color: #4b4453;
+        font-weight: 700;
+      }
+
+      /* Section background accents */
+      .section-bg {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .section-bg::before {
+        content: "";
+        position: absolute;
+        inset: -12% -8% 8%;
+        background:
+          radial-gradient(circle at 20% 25%, rgba(207, 174, 98, 0.12), transparent 35%),
+          radial-gradient(circle at 78% 65%, rgba(75, 68, 83, 0.1), transparent 34%);
+        filter: blur(22px);
+        opacity: 0.8;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      @keyframes mesh-drift {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(-2%, 4%, 0) scale(1.04);
+        }
+      }
+
+      /* Scroll prompt inspired by vertical bar */
+      .scroll-prompt {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: #4b4453;
+        text-decoration: none;
+      }
+
+      .scroll-bar {
+        position: relative;
+        width: 2px;
+        height: 32px;
+        background: rgba(90, 90, 102, 0.18);
+        border-radius: 9999px;
+        overflow: hidden;
+        opacity: 0.8;
+      }
+
+      .scroll-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 12px;
+        background: rgba(207, 174, 98, 0.75);
+        animation: scroll-fill 1.35s ease-in-out infinite;
+      }
+
+      .scroll-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: rgba(90, 90, 102, 0.75);
+      }
+
+      @keyframes scroll-fill {
+        0% {
+          transform: translateY(-100%);
+        }
+        50% {
+          transform: translateY(50%);
+        }
+        100% {
+          transform: translateY(120%);
+        }
+      }
+  </style>
+  </head>
+
+  <body class="bg-cream text-charcoal font-sans">
+    <header class="sticky top-0 z-40 border-b border-black/5 bg-cream/80 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6 lg:px-8">
+        <div class="flex items-center gap-2">
+          <button class="coin" aria-label="Flip logo coin" type="button">
+            <span class="coin__face coin__face--front">T</span>
+            <span class="coin__face coin__face--back">G</span>
+          </button>
+          <div class="leading-tight">
+            <p class="text-sm font-semibold tracking-wide uppercase text-slateText">
+              Tina&nbsp;Gottus
+            </p>
+            <p class="text-[0.7rem] text-slateText/75">
+              Leadership • Workforce • Community
+            </p>
+          </div>
+        </div>
+        <nav class="hidden gap-6 text-xs font-medium tracking-[0.18em] uppercase text-slateText/80 md:flex">
+          <a href="#about" class="transition-colors hover:text-gold">About</a>
+          <a href="#experience" class="transition-colors hover:text-gold">Experience</a>
+          <a href="#projects" class="transition-colors hover:text-gold">Work</a>
+          <a href="#leadership" class="transition-colors hover:text-gold">Leadership</a>
+          <a href="#community" class="transition-colors hover:text-gold">Community</a>
+          <a href="#impact" class="transition-colors hover:text-gold">Impact</a>
+          <a href="#contact" class="transition-colors hover:text-gold">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section
+        id="hero"
+        class="section-bg relative flex items-center full-viewport"
+      >
+        <div class="hero-glow left-1/2 top-10 -translate-x-1/2 md:top-16"></div>
+        <div class="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center md:gap-7 md:py-28">
+          <div class="inline-flex items-center rounded-full border border-gold/30 bg-white/70 px-3 py-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase text-slateText/75">
+            Leadership • Workforce Development • Community
+          </div>
+
+          <h1
+            class="text-balance text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl md:text-[2.8rem]"
+            data-animate
+          >
+            <span class="hero-term--plum">People first</span> growth through
+            <span class="hero-term">creative strategy</span>.
+          </h1>
+
+          <p
+            class="max-w-2xl text-balance text-sm leading-relaxed text-slateText md:text-[0.95rem]"
+            data-animate
+            data-delay="1"
+          >
+            Senior leader, project manager, and community builder with 25+ years
+            spanning media and publishing, higher education, workforce development,
+            and entrepreneurial ventures.
+          </p>
+
+          <div
+            class="mt-6 flex flex-wrap justify-center gap-3 md:mt-7"
+            data-animate
+            data-delay="2"
+          >
+            <a
+              href="#projects"
+              class="button-shine inline-flex items-center justify-center rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-charcoal shadow-sm transition-transform duration-150 ease-out hover:scale-[1.02] hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+            >
+              View My Work
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center rounded-full border border-charcoal/10 bg-white/60 px-6 py-2.5 text-sm font-medium text-charcoal/85 shadow-sm transition-transform duration-150 ease-out hover:scale-[1.02] hover:border-gold/70 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            >
+              Download Résumé
+            </a>
+          </div>
+        </div>
+        <a href="#about" class="scroll-prompt" aria-label="Scroll to next section">
+          <div class="scroll-bar">
+            <div class="scroll-fill"></div>
+          </div>
+          <span class="scroll-label">Scroll</span>
+        </a>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- About -->
+      <section id="about" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start">
+            <div data-animate>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+                About
+              </p>
+              <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+                My Journey
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                My leadership is grounded in integrity, collaboration, and service.
+                I believe meaningful progress happens when people feel seen, supported,
+                and equipped to do their best work.
+              </p>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                For 25 years, I built a career in newspapers and media, working in nearly
+                every role — from entry-level circulation to business office, major
+                accounts advertising, and ultimately publisher. I had the honor of serving
+                as the youngest daily newspaper publisher in the world at the time,
+                leading teams across editorial, advertising, operations, and production.
+              </p>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                Over time, my work naturally expanded into higher education and workforce
+                development. Today, I direct Corporate &amp; Community Education and lead
+                initiatives that bring employers, learners, and communities together through
+                programs that are practical, relevant, and future-focused.
+              </p>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                Alongside my institutional roles, I have owned and operated businesses,
+                including a used car dealership and co-founding Making Masterpieces — a
+                community pottery and art studio. These ventures reflect a throughline in my
+                career: blending creativity with business strategy to create experiences that
+                strengthen people, organizations, and communities.
+              </p>
+            </div>
+
+            <div
+              class="space-y-4 rounded-2xl border border-black/5 bg-white/70 p-6 shadow-sm md:mt-2"
+              data-animate
+              data-delay="1"
+            >
+              <h3 class="text-sm font-semibold tracking-[0.18em] uppercase text-slateText/85">
+                At a Glance
+              </h3>
+              <ul class="space-y-3 text-sm text-slateText md:text-[0.95rem]">
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  <span>25+ years leading teams in media, education, and community work.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  <span>Record-setting revenue and profit growth in both publishing and workforce programs.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  <span>Entrepreneurial experience as a business owner and creative studio co-founder.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  <span>Deep commitment to community service, regional partnerships, and long-term impact.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Experience -->
+      <section id="experience" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="max-w-xl" data-animate>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+              Experience
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+              Where I’ve Led and Served
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+              My career spans higher education, workforce development, entrepreneurship,
+              and a 25-year journey in media and publishing — always with a focus on people,
+              performance, and community impact.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <!-- Higher Ed & Workforce -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-6"
+              data-animate
+              data-delay="1"
+            >
+              <div class="mb-4 inline-flex items-center rounded-full bg-gold/10 px-3 py-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase text-plum/90">
+                Higher Education &amp; Workforce
+              </div>
+              <h3 class="text-sm font-semibold text-charcoal">
+                Higher Education &amp; Workforce Development Leadership
+              </h3>
+              <p class="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-slateText/70">
+                Roles
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Corporate &amp; Community Education Director</li>
+                <li>Leadership Highlands Director</li>
+              </ul>
+              <p class="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-slateText/70">
+                Focus Areas
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Program development and workforce-aligned design</li>
+                <li>Grants, applied funding, and student support</li>
+                <li>Employer partnerships and regional collaboration</li>
+                <li>Digital badging, micro-credentials, and skills pathways</li>
+              </ul>
+            </article>
+
+            <!-- Entrepreneurship -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-6"
+              data-animate
+              data-delay="2"
+            >
+              <div class="mb-4 inline-flex items-center rounded-full bg-gold/10 px-3 py-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase text-plum/90">
+                Entrepreneurship
+              </div>
+              <h3 class="text-sm font-semibold text-charcoal">
+                Entrepreneurship &amp; Business Ownership
+              </h3>
+              <ul class="mt-3 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Used RV/car lot co-owner and used car dealership owner/operator</li>
+                <li>Co-founder of Making Masterpieces community pottery and art studio</li>
+                <li>Consulting in leadership, workforce strategy, and community engagement</li>
+              </ul>
+              <p class="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-slateText/70">
+                Strengths
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Customer-centered service and relationship building</li>
+                <li>Branding, marketing, and experience design</li>
+                <li>Operations, financial management, and day-to-day execution</li>
+              </ul>
+            </article>
+
+            <!-- Media & Publishing -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-6"
+              data-animate
+              data-delay="3"
+            >
+              <div class="mb-4 inline-flex items-center rounded-full bg-gold/10 px-3 py-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase text-plum/90">
+                Media &amp; Publishing
+              </div>
+              <h3 class="text-sm font-semibold text-charcoal">
+                Media &amp; Publishing Career (25 Years)
+              </h3>
+              <p class="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-slateText/70">
+                Career Path
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Circulation and frontline customer service</li>
+                <li>Business office and financial operations</li>
+                <li>Major accounts advertising manager</li>
+                <li>Advertising director (including operations)</li>
+                <li>Publisher – youngest daily newspaper publisher in the world at the time</li>
+              </ul>
+              <p class="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-slateText/70">
+                Highlights
+              </p>
+              <ul class="mt-2 space-y-1.5 text-sm text-slateText md:text-[0.95rem]">
+                <li>Led company to the largest profits in its history</li>
+                <li>
+                  Award-winning publications recognized by the Florida Press Association,
+                  including Best of Show
+                </li>
+                <li>Sales, operations, and cross-functional leadership</li>
+                <li>Industry recognition for innovation and performance</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Projects -->
+      <section id="projects" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-xl" data-animate>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+                Projects
+              </p>
+              <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+                My Work in Action
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                A sample of initiatives where strategy, creativity, and partnerships came
+                together to create measurable impact for learners, employers, and communities.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Project 1 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="1"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Workforce &amp; Community Education Expansion
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Designed and expanded workforce programs that respond directly to regional
+                employer needs and community opportunities.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Focus:</span> CDL, Welding, Construction Trades, AI in Business, Logistics, Leadership Development, and more.</li>
+                <li><span class="font-semibold text-plum/90">Approach:</span> Curriculum design, budgeting, employer partnerships, marketing, grants, and student funding strategies.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> Led the department to the highest revenue in its history.</li>
+              </ul>
+            </article>
+
+            <!-- Project 2 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="2"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Leadership Highlands Program Enhancement
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Reimagined a nine-month leadership experience to be more experiential,
+                reflective, and community-anchored.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Focus:</span> Immersive leadership journeys tied to local issues and opportunities.</li>
+                <li><span class="font-semibold text-plum/90">Approach:</span> Reflective activities, leadership skits, personal branding, and legacy-building exercises.</li>
+                <li><span class="font-semibold text-plum/90">Partners:</span> Chambers, government agencies, industry leaders, and engaged alumni.</li>
+              </ul>
+            </article>
+
+            <!-- Project 3 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="3"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Community Engagement &amp; Creative Initiatives
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Built hands-on artistic and community events that bring people together
+                around creativity and connection.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Problem:</span> Limited accessible creative outlets that foster community connection.</li>
+                <li><span class="font-semibold text-plum/90">Approach:</span> Partnered with schools, organizations, and families to host inclusive, hands-on events.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> Strengthened community relationships and expanded access to creative experiences.</li>
+              </ul>
+            </article>
+
+            <!-- Project 4 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Digital Badging &amp; Micro-Credential Innovation
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Implemented digital badges and micro-credentials that make skills visible
+                and meaningful to employers.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Focus:</span> Skill-based recognition for learners in workforce programs.</li>
+                <li><span class="font-semibold text-plum/90">Approach:</span> Developed competency frameworks, assessments, and metadata aligned to employer expectations.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> Clearer pathways for learners and more confident hiring signals for partners.</li>
+              </ul>
+            </article>
+
+            <!-- Project 5 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="1"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Art Lab Studio Creation
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Launched a community art studio inside the college, building on prior
+                experience co-owning a pottery studio.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Offerings:</span> Pottery painting, mosaics, canvas and rock painting, and workshops.</li>
+                <li><span class="font-semibold text-plum/90">Responsibilities:</span> Branding, layout, scheduling, equipment, pricing, and operations.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> A welcoming space that merges creativity, reflection, and campus-community engagement.</li>
+              </ul>
+            </article>
+
+            <!-- Project 6 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="2"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Entrepreneurship: Business Ownership &amp; Operations
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Applied entrepreneurial thinking to run customer-facing businesses built
+                on trust and strong relationships.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Scope:</span> Used car dealership and previous art studio ownership.</li>
+                <li><span class="font-semibold text-plum/90">Skills:</span> Strategy, marketing, operations, financial management, and customer service.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> Consistent focus on integrity, innovation, and day-to-day excellence.</li>
+              </ul>
+            </article>
+
+            <!-- Project 7 -->
+            <article
+              class="elevated-card flex flex-col rounded-2xl border border-black/5 bg-white/70 p-5"
+              data-animate
+              data-delay="3"
+            >
+              <h3 class="text-sm font-semibold text-charcoal">
+                Media &amp; Publishing Leadership
+              </h3>
+              <p class="mt-3 text-sm text-slateText md:text-[0.95rem]">
+                Led a daily newspaper through industry change while growing revenue,
+                products, and recognition.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-[0.85rem] text-slateText">
+                <li><span class="font-semibold text-plum/90">Scope:</span> Oversaw editorial, advertising, art, circulation, and production teams.</li>
+                <li><span class="font-semibold text-plum/90">Approach:</span> Introduced new products, streamlined workflows, and invested in people.</li>
+                <li><span class="font-semibold text-plum/90">Outcome:</span> Statewide recognition, including Florida Press Association awards and record profits.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Leadership Philosophy -->
+      <section id="leadership" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="max-w-3xl" data-animate>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+              Leadership Philosophy
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+              How I Lead
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+              My leadership begins with integrity, accountability, and service. Titles matter
+              less to me than the daily work of showing up, listening, and creating an
+              environment where people can succeed.
+            </p>
+          </div>
+
+          <div class="mt-8 grid gap-8 md:grid-cols-2">
+            <div class="space-y-5" data-animate data-delay="1">
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">
+                  People at the Center
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                  I want people to feel valued, supported, and trusted. Effective teams are built
+                  on clarity, psychological safety, and shared purpose. I invest in relationships,
+                  communication, and the conditions that help others do their best work.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">
+                  Collaboration &amp; Clear Communication
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                  I believe the best solutions emerge when diverse voices are invited in early and
+                  often. I prioritize clear expectations, honest feedback, and follow-through, so
+                  people understand both the “why” and the “how” behind our work.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">
+                  Long-Term Impact &amp; Legacy
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                  I am drawn to work that leaves a positive, lasting mark — whether that is a
+                  workforce program, a leadership cohort, or a community partnership. I ask how
+                  decisions today will serve learners, organizations, and communities in the future.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-5" data-animate data-delay="2">
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">
+                  Creativity &amp; Adaptability
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                  I am willing to rethink systems, challenge outdated processes, and imagine new
+                  ways of doing things. Creativity is not separate from operations — it strengthens
+                  them and leads to better experiences for learners, colleagues, and partners.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">
+                  Meeting People Where They Are
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                  Every person brings strengths, stories, and potential. I work to recognize those
+                  strengths, provide support where it is needed, and celebrate progress. Leadership,
+                  to me, is a responsibility to uplift others and open doors to opportunity.
+                </p>
+              </div>
+
+              <blockquote
+                class="pull-quote mt-6 rounded-2xl border border-gold/35 bg-gold/5 px-5 py-4 font-serif text-[0.95rem] leading-relaxed text-plum"
+              >
+                Leadership is a responsibility to uplift others, not a title to be held.
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Community Leadership & Service -->
+      <section id="community" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="max-w-3xl" data-animate>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+              Community
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+              Community Leadership &amp; Service
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+              Community work is not separate from my career — it is part of how I lead. I have
+              been honored to serve in roles that connect business, education, and civic life.
+            </p>
+          </div>
+
+          <div
+            class="mt-8 rounded-2xl border border-black/5 bg-white/70 p-6 md:p-8"
+            data-animate
+            data-delay="1"
+          >
+            <ol class="space-y-4 text-sm text-slateText md:text-[0.95rem]">
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    President, Rotary Club of Sebring
+                    <span class="font-normal text-slateText/80">(2018–2019)</span>
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    Director of the Year, Avon Park Chamber of Commerce
+                    <span class="font-normal text-slateText/80">(2004)</span>
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    Aviation &amp; Economic Development Initiatives in Sebring
+                  </p>
+                  <ul class="mt-1 space-y-1 text-[0.9rem] text-slateText">
+                    <li>Served on the committee that established the ultra-light flight expo.</li>
+                    <li>Traveled to Oshkosh to meet potential partners, including Tecnam.</li>
+                    <li>Helped connect stakeholders and support interest in relocating aviation-related business to Sebring.</li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    United Way of Central Florida
+                  </p>
+                  <p class="mt-1 text-[0.9rem] text-slateText">
+                    Advisory Board Member and Campaign Chair, helping align resources with community needs.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    Lake Placid Chamber of Commerce
+                  </p>
+                  <p class="mt-1 text-[0.9rem] text-slateText">
+                    Two-term Board Member, contributing to local business and community initiatives.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <div class="mt-1 h-2 w-2 flex-none rounded-full bg-gold"></div>
+                <div>
+                  <p class="font-semibold text-charcoal">
+                    Additional Community Involvement
+                  </p>
+                  <p class="mt-1 text-[0.9rem] text-slateText">
+                    Ongoing participation in local boards, partnerships, and civic efforts focused on education, workforce, and community well-being.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Impact Metrics -->
+      <section id="impact" class="section-bg full-viewport py-16 md:py-24">
+        <div class="mx-auto max-w-6xl px-6 lg:px-8">
+          <div class="max-w-xl" data-animate>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+              Impact
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+              By the Numbers
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+              A brief snapshot of the scale and outcomes of my work across media, education,
+              and community leadership.
+            </p>
+          </div>
+
+          <div
+            class="mt-8 grid gap-4 md:grid-cols-3"
+            data-animate
+            data-delay="1"
+          >
+            <div class="rounded-2xl border border-black/5 bg-white/70 px-5 py-6 text-center">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-slateText/80">
+                Leadership Experience
+              </p>
+              <p class="mt-3 text-3xl font-semibold text-charcoal">
+                25<span class="text-xl align-top">+</span>
+              </p>
+              <p class="mt-2 text-xs text-slateText">
+                years in media, education, workforce, and community leadership.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/5 bg-white/70 px-5 py-6 text-center">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-slateText/80">
+                Record Results
+              </p>
+              <p class="mt-3 text-xl font-semibold text-charcoal">
+                Record-high
+              </p>
+              <p class="mt-2 text-xs text-slateText">
+                Led a daily newspaper to the highest profits in company history.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/5 bg-white/70 px-5 py-6 text-center">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-slateText/80">
+                Workforce Growth
+              </p>
+              <p class="mt-3 text-xl font-semibold text-charcoal">
+                Record Revenue
+              </p>
+              <p class="mt-2 text-xs text-slateText">
+                Directed Corporate &amp; Community Education to record revenue levels.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="mt-4 grid gap-4 md:grid-cols-2"
+            data-animate
+            data-delay="2"
+          >
+            <div class="rounded-2xl border border-black/5 bg-white/70 px-5 py-6">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-slateText/80">
+                Program Innovation
+              </p>
+              <p class="mt-3 text-sm font-semibold text-charcoal">
+                Multiple new workforce and leadership programs launched
+              </p>
+              <p class="mt-2 text-xs text-slateText">
+                Including offerings across trades, logistics, AI in business, and leadership
+                development tailored to regional needs.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/5 bg-white/70 px-5 py-6">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-slateText/80">
+                Entrepreneurship
+              </p>
+              <p class="mt-3 text-sm font-semibold text-charcoal">
+                Co-founded and operated multiple community-facing businesses
+              </p>
+              <p class="mt-2 text-xs text-slateText">
+                From a “paint your own pottery” studio to a used car dealership, each built
+                around integrity, trust, and relationships.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider mx-auto max-w-6xl px-6 lg:px-8"></div>
+
+      <!-- Contact -->
+      <section id="contact" class="section-bg full-viewport bg-white/40 py-16 md:py-20">
+        <div class="mx-auto max-w-5xl px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div data-animate>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+                Contact
+              </p>
+              <h2 class="mt-3 text-2xl font-semibold tracking-tight text-charcoal md:text-[1.7rem]">
+                Let’s collaborate
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slateText md:text-[0.95rem]">
+                Ready to explore a project, program, or partnership? Drop me an email with a few lines about what you’re working on, and I’ll respond within one business day.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-slateText md:text-[0.95rem]">
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  Workforce initiatives, leadership programs, and employer partnerships
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  Speaking, facilitation, and community engagement
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-1.5 w-1.5 rounded-full bg-gold/90"></span>
+                  Consulting on program design, grants, and strategy
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="rounded-2xl border border-black/5 bg-white/80 p-6 shadow-sm backdrop-blur"
+              data-animate
+              data-delay="1"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-slateText/80">
+                    Email
+                  </p>
+                  <p class="mt-1 text-lg font-semibold text-charcoal">
+                    tgottus@yahoo.com
+                  </p>
+                </div>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gold/80 text-sm font-semibold text-charcoal shadow-sm">
+                  @
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-slateText">
+                This opens your email client with a prefilled subject so you can start the conversation quickly.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="mailto:tgottus@yahoo.com?subject=Let%27s%20Connect%20with%20Tina"
+                  class="button-shine inline-flex items-center justify-center rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-charcoal shadow-sm transition-transform duration-150 ease-out hover:scale-[1.02] hover:brightness-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
+                >
+                  Email me
+                </a>
+                <a
+                  href="mailto:tgottus@yahoo.com?subject=Let%27s%20Connect%20with%20Tina&body=Share%20a%20few%20details%20about%20your%20project%20or%20partnership%20idea..."
+                  class="inline-flex items-center justify-center rounded-full border border-charcoal/10 bg-white/70 px-5 py-2.5 text-sm font-medium text-charcoal/85 shadow-sm transition-transform duration-150 ease-out hover:scale-[1.02] hover:border-gold/70 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                >
+                  Prefill message
+                </a>
+              </div>
+              <p class="mt-4 text-xs text-slateText/80">
+                Prefer LinkedIn? <a href="https://www.linkedin.com/in/tina-gottus-ab35759/" class="font-semibold text-plum underline underline-offset-4 decoration-gold/80">Connect here</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-black/5 bg-cream/90">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-[0.75rem] text-slateText/80 md:flex-row lg:px-8">
+        <p>&copy; <span id="year"></span> Tina Gottus. All rights reserved.</p>
+        <p>Leadership • Workforce Development • Community Impact</p>
+      </div>
+    </footer>
+
+    <script>
+      // Intersection Observer for fade-up animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        }
+      );
+
+      document.querySelectorAll("[data-animate]").forEach((el) => observer.observe(el));
+
+      // Smooth scroll for in-page links
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const targetId = link.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Parallax hero glow
+      const heroGlow = document.querySelector(".hero-glow");
+      const updateHeroGlow = () => {
+        const shift = Math.min(window.scrollY * 0.06, 140);
+        if (heroGlow) heroGlow.style.setProperty("--hero-shift", `${shift}px`);
+      };
+      updateHeroGlow();
+      window.addEventListener("scroll", updateHeroGlow, { passive: true });
+      window.addEventListener("resize", updateHeroGlow);
+
+      // Prevent coin hover jitter by triggering a timed flip
+      const coin = document.querySelector(".coin");
+      if (coin) {
+        let flipping = false;
+        coin.addEventListener("mouseenter", () => {
+          if (flipping) return;
+          flipping = true;
+          coin.classList.add("is-flipping");
+          setTimeout(() => {
+            coin.classList.remove("is-flipping");
+            flipping = false;
+          }, 520);
+        });
+      }
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
